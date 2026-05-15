@@ -4,7 +4,7 @@ from app.db.database import get_db
 from app.db.models import FavoriteMovie
 from app.schemas.favorite import FavoriteMovieCreate, FavoriteMovieResponse
 
-#
+
 router = APIRouter(
     prefix="/api/favoritas",
     tags=["Favoritas"])
@@ -59,3 +59,22 @@ def list_favorites(
     favorites = query.all()
 
     return favorites
+
+# Endpoint para eliminar una película de favoritos por su ID
+@router.delete("/{favorite_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_favorite(
+    favorite_id: int,
+    db: Session = Depends(get_db)
+):
+    favorite = db.query(FavoriteMovie).filter(FavoriteMovie.id == favorite_id).first()
+
+    if not favorite:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="La película favorita no existe"
+        )
+
+    db.delete(favorite)
+    db.commit()
+
+    return None
