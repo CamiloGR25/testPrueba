@@ -1,9 +1,10 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
-from app.routers import movies
-from app.db.database import Base, engine
+from app.routers import movies, favorites
+from app.db.database import Base, engine, SessionLocal
 from app.db import models
+from sqlalchemy import text
 
 
 app = FastAPI(title=settings.app_name)
@@ -20,7 +21,7 @@ app.add_middleware(
     allow_headers=["*"])
 
 app.include_router(movies.router)
-
+app.include_router(favorites.router)
 
 @app.get("/api/health")
 def health_check():
@@ -29,9 +30,26 @@ def health_check():
         "message": "Backend is running successfully"
     }
 
+
 @app.get("/api/db-health")
 def database_health_check():
-    return {
-        "status": "ok",
-        "message": "Database configuration loaded successfully"
-    }
+    db = SessionLocal()
+
+    try:
+        result = db.execute(
+            text("SELECT name FROM sqlite_master WHERE type='table' AND name='favorite_movies'")
+        ).first()
+
+        if result is None:
+            return {
+                "status": "error",
+                "message": "Table favorite_movies does not exist"
+            }
+
+        return {
+            "status": "ok",
+            "message": "Table favorite_movies exists"
+        }
+
+    finally:
+        db.close()
