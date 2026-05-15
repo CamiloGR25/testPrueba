@@ -23,6 +23,8 @@ app.add_middleware(
 app.include_router(movies.router)
 app.include_router(favorites.router)
 
+
+# Endpoint para verificar que el backend está funcionando
 @app.get("/api/health")
 def health_check():
     return {
@@ -31,6 +33,7 @@ def health_check():
     }
 
 
+# Endpoint para verificar la conexión a la base de datos y la existencia de la tabla favorite_movies
 @app.get("/api/db-health")
 def database_health_check():
     db = SessionLocal()
