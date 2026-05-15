@@ -98,3 +98,24 @@ class TMDbService:
             "runtime": movie.get("runtime"),
             "main_cast": main_cast
         }
+    
+    async def get_popular_movies(self):
+        url = f"{self.base_url}/movie/popular"
+
+        params = {
+            "api_key": self.api_key,
+            "language": "es-ES",
+            "page": 1
+        }
+
+        async with httpx.AsyncClient() as client:
+            response = await client.get(url, params=params)
+
+        response.raise_for_status()
+
+        data = response.json()
+
+        return [
+            self._map_movie_result(movie)
+            for movie in data.get("results", [])
+        ]
