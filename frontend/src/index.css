@@ -156,6 +156,7 @@ button {
   margin: 0 0 16px;
   overflow: hidden;
   color: #b8c0d4;
+  line-height: 1.45;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
 }
@@ -186,4 +187,103 @@ button {
   .search-form {
     flex-direction: column;
   }
+}
+
+.back-button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-bottom: 24px;
+  background: #263047;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.back-button:hover {
+  background: #33415f;
+}
+
+.movie-detail {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.movie-detail-poster {
+  overflow: hidden;
+  border-radius: 16px;
+  background: #0b0f19;
+}
+
+.movie-detail-poster img {
+  display: block;
+  width: 100%;
+}
+
+.movie-detail-content h1 {
+  margin: 0 0 12px;
+  font-size: 40px;
+}
+
+.detail-overview {
+  color: #d3d8e8;
+  line-height: 1.7;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 18px;
+}
+
+.tag-list span {
+  border-radius: 999px;
+  padding: 6px 10px;
+  background: #263047;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.card-message {
+  margin: 0 0 12px;
+  color: #86efac;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.favorite-detail-button {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 18px;
+  background: #16a34a;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+@media (max-width: 800px) {
+  .movie-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .movie-detail-poster {
+    max-width: 320px;
+  }
+}
+
+.add-favorite-button {
+  background: #16a34a !important;
+}
+
+.add-favorite-button:hover {
+  background: #15803d !important;
+}
+
+.remove-favorite-button {
+  background: #dc2626 !important;
+}
+
+.remove-favorite-button:hover {
+  background: #b91c1c !important;
 }

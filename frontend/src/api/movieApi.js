@@ -21,3 +21,54 @@ export async function searchMovies(query) {
 
     return response.json();
 }
+
+// función para obtener el detalle de una película por su ID
+export async function getMovieDetail(movieId) {
+    const response = await fetch(`${API_URL}/api/peliculas/${movieId}`);
+
+    if (!response.ok) {
+        throw new Error("No se pudo cargar el detalle de la película");
+    }
+
+    return response.json();
+}
+
+// función para agregar una pelicula a favoritas
+export async function addFavoriteMovie(movie) {
+    const response = await fetch(`${API_URL}/api/favoritas/`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(movie),
+    });
+
+    if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.detail || "No se pudo agregar a favoritas");
+    }
+
+    return response.json();
+}
+
+// función para obtener las películas favoritas
+export async function getFavoriteMovies() {
+    const response = await fetch(`${API_URL}/api/favoritas/`);
+
+    if (!response.ok) {
+        throw new Error("No se pudieron cargar las favoritas");
+    }
+
+    return response.json();
+}
+
+// función para eliminar una película de favoritas
+export async function deleteFavoriteMovie(favoriteId) {
+    const response = await fetch(`${API_URL}/api/favoritas/${favoriteId}`, {
+        method: "DELETE",
+    });
+
+    if (!response.ok) {
+        throw new Error("No se pudo eliminar de favoritas");
+    }
+}
