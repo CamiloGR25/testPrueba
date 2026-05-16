@@ -112,6 +112,7 @@ function HomePage() {
     await loadFavorites();
   }
 
+  // función para ir a la página de favoritas
   function handleGoToFavorites() {
     navigate("/favoritas");
   }
